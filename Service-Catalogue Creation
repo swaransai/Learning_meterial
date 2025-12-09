@@ -1,0 +1,27 @@
+Created a CloudFormation template that builds IAM roles with policies & tags.
+
+Tested the CFN template by deploying a test stack to ensure it works.
+
+Created a Service Catalog Portfolio in the root account.
+
+Created a Product using the CFN template (uploaded locally).
+
+Added the Product to the Portfolio so it becomes accessible through that portfolio.
+
+Created an SC-Launch-Role (Launch Constraint Role) that Service Catalog uses to deploy stacks.
+
+Updated SC-Launch-Role IAM policy to include CloudFormation + IAM + S3 permissions needed for product launches.
+
+Added Trust Policy so Service Catalog can assume SC-Launch-Role.
+
+Created a Launch Constraint inside the Portfolio linking the product to SC-Launch-Role.
+
+Granted Portfolio access to an IAM User (NewUser) so they can view and launch the product.
+
+Logged in as IAM User using AWS CLI to verify identity and permissions.
+
+Fixed missing S3 permissions because Service Catalog internally stores artifacts in S3 even if uploaded locally.
+
+Successfully launched the product from the IAM user account with no further permission errors.
+
+We will create portfolio to group the things like we will attach the product to portfolio, mention the constraint whether we use the product for launch or stacksets or tag update , etc... and whom should be having access to launch the product
